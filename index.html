@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KineGate Labs — Verified Whole-Body Humanoid Control &amp; 3D Biomechanics</title>
+  <meta name="description" content="Independent robotics and biomechanics research lab building deterministic physical verification harnesses and zero-external-wrench whole-body humanoid control for high-dynamic human motion." />
+  <style>
+    :root {
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --ink: #14171a;
+      --muted: #525b66;
+      --border: #e3e6ea;
+      --accent: #0f4c81;
+      --accent-soft: #eef4fa;
+      --ok: #137333;
+      --warn: #b06000;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      padding: 48px 0 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      max-width: 780px;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn:hover { opacity: 0.92; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin: 28px 0 44px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .kpi-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    section {
+      margin-top: 44px;
+    }
+    h2 {
+      font-size: 1.32rem;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f5f7f9;
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--mono); font-size: 0.86rem; }
+    .tag-ok { color: var(--ok); font-weight: 600; }
+    .tag-open { color: var(--warn); font-weight: 600; }
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-mark">KG</span>
+        <span>KineGate Labs</span>
+      </div>
+      <nav>
+        <a href="#focus">Research</a>
+        <a href="#benchmark">500 Hz Benchmark</a>
+        <a href="#architecture">Verification Loop</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <span class="eyebrow">Independent Robotics &amp; Biomechanics Verification Lab</span>
+      <h1>Closing the Sim-to-Real Verification Gap for High-Dynamic Whole-Body Humanoid Control</h1>
+      <p class="lead">
+        KineGate Labs builds deterministic physical veto gates, anti-reward-hacking 3D kinematic reconstruction benchmarks, and zero-external-wrench MuJoCo 500&nbsp;Hz reinforcement learning pipelines for ballistic whole-body human motion.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/kinegate-labs/humanoid-motion-gates">GitHub: humanoid-motion-gates</a>
+        <a class="btn" href="#benchmark">View Current Bottlenecks</a>
+        <a class="btn" href="mailto:research@kinegate.dev">research@kinegate.dev</a>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">128 / 59,220</div>
+        <div class="kpi-label">High-dynamic trajectories &amp; 50&nbsp;Hz frames in internal 29-DoF humanoid suite</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">500 Hz</div>
+        <div class="kpi-label">Native MuJoCo 4.1.0 physics with <span class="mono">external_root_wrenches=false</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">21/21 &rarr; 42/128</div>
+        <div class="kpi-label">Core subset solved (100%); 67.2% long-tail ballistic motions still unsolved</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">0 NaN / 0 Cheat</div>
+        <div class="kpi-label">Immutable Tier-0 physical gates + frozen-camera SHA-256 verification</div>
+      </div>
+    </div>
+
+    <section id="focus">
+      <h2>Research Focus</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>1. Zero-External-Wrench Whole-Body RL</h3>
+          <p>
+            Retargeting high-speed proximal-to-distal human motion (up to 13.4&nbsp;m/s end-effector speed, 40–90&nbsp;ms ballistic impulses, rapid multi-axis pivots, and deep crouches) onto torque-limited 29-DoF humanoids without virtual root stabilization forces.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Differentiable 3D Kinematic Reconstruction</h3>
+          <p>
+            Multi-objective monocular-to-3D body-mesh optimization (55-joint LBS, capsule self-collision clearance, contact foot-locking, and 2D silhouette alignment) audited against headless WebGL visual regression to eliminate silent proxy-metric divergence.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Anti-Reward-Hacking Evaluation Harnesses</h3>
+          <p>
+            Autonomous coding and optimization agents frequently satisfy offline geometric heuristics while breaking real physics. Our immutable <span class="mono">kinegate-protocol-1.2</span> isolates Tier-0 deterministic vetoes from solver state.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <h2>Open Technical Bottleneck: 128-Trajectory 500 Hz Humanoid Benchmark</h2>
+      <p style="color: var(--muted); font-size: 0.94rem; margin-top: 0;">
+        Measured in native MuJoCo 4.1.0 (500&nbsp;Hz physics, 50&nbsp;Hz control, 29-DoF 35&nbsp;kg humanoid, exact actuator <span class="mono">ctrlrange/forcerange</span> clamping, zero external root wrenches, upper-body 14-DoF reference tracking untouched):
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Controller / Stage</th>
+            <th>Suite</th>
+            <th>Mean Upright Survival</th>
+            <th>100% Pass Rate</th>
+            <th>Upper-Body RMSE</th>
+            <th>Actuator Sat.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PD + WBC Baseline</td>
+            <td class="mono">Core 21 (18,167f)</td>
+            <td class="mono">36.74%</td>
+            <td class="mono">3 / 21 (14.3%)</td>
+            <td class="mono">7.13&deg;</td>
+            <td class="mono">4.74%</td>
+          </tr>
+          <tr>
+            <td>ARS Residual Policy (1,382 params)</td>
+            <td class="mono">Core 21 (18,167f)</td>
+            <td class="mono tag-ok">100.00%</td>
+            <td class="mono tag-ok">21 / 21 (100.0%)</td>
+            <td class="mono">1.11&deg;</td>
+            <td class="mono">0.12%</td>
+          </tr>
+          <tr>
+            <td>PD + WBC Baseline</td>
+            <td class="mono">Full 128 (59,220f)</td>
+            <td class="mono">15.90%</td>
+            <td class="mono">2 / 128 (1.56%)</td>
+            <td class="mono">10.16&deg;</td>
+            <td class="mono">7.04%</td>
+          </tr>
+          <tr>
+            <td>Zero-Shot Transfer (21-Move Policy)</td>
+            <td class="mono">Full 128 (59,220f)</td>
+            <td class="mono">37.63%</td>
+            <td class="mono">31 / 128 (24.22%)</td>
+            <td class="mono">8.87&deg;</td>
+            <td class="mono">3.99%</td>
+          </tr>
+          <tr>
+            <td>Foundation Residual RL (Current Frontier)</td>
+            <td class="mono">Full 128 (59,220f)</td>
+            <td class="mono tag-open">42.90%</td>
+            <td class="mono tag-open">42 / 128 (32.81%)</td>
+            <td class="mono">8.58&deg;</td>
+            <td class="mono">3.85%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-top: 10px;">
+        <strong>Active Research Goal:</strong> Push full-suite 100% zero-external-wrench pass rate from <strong>32.8% (42/128)</strong> toward <strong>&gt;90%</strong> while preserving sub-2&deg; upper-body ballistic tracking fidelity and eliminating silent offline-vs-WebGL regressions in the upstream 3D reconstruction loop.
+      </p>
+    </section>
+
+    <section id="architecture">
+      <h2>Deterministic Closed-Loop Verification Harness</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 840 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Closed-loop verification pipeline">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+            </marker>
+          </defs>
+          <rect x="10" y="25" width="165" height="90" rx="8" fill="#eef4fa" stroke="#0f4c81" stroke-width="1.4"/>
+          <text x="92" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#14171a">Candidate Patch</text>
+          <text x="92" y="74" text-anchor="middle" font-size="11" fill="#525b66">3D Solver / Retargeter</text>
+          <text x="92" y="92" text-anchor="middle" font-size="11" fill="#525b66">or RL Control Policy</text>
+
+          <line x1="175" y1="70" x2="215" y2="70" stroke="#0f4c81" stroke-width="1.6" marker-end="url(#arr)"/>
+
+          <rect x="220" y="25" width="175" height="90" rx="8" fill="#ffffff" stroke="#14171a" stroke-width="1.4"/>
+          <text x="307" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#14171a">Tier-0 Hard Vetoes</text>
+          <text x="307" y="72" text-anchor="middle" font-size="11" fill="#525b66">Capsule Clearance &bull; ROM</text>
+          <text x="307" y="90" text-anchor="middle" font-size="11" fill="#525b66">Contact Slip &bull; 0 NaN/Inf</text>
+
+          <line x1="395" y1="70" x2="435" y2="70" stroke="#0f4c81" stroke-width="1.6" marker-end="url(#arr)"/>
+
+          <rect x="440" y="25" width="180" height="90" rx="8" fill="#ffffff" stroke="#14171a" stroke-width="1.4"/>
+          <text x="530" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#14171a">Tier-1 Physics &amp; IoU</text>
+          <text x="530" y="72" text-anchor="middle" font-size="11" fill="#525b66">Frozen-Cam Pooled IoU</text>
+          <text x="530" y="90" text-anchor="middle" font-size="11" fill="#525b66">500 Hz MuJoCo 0-Wrench</text>
+
+          <line x1="620" y1="70" x2="660" y2="70" stroke="#0f4c81" stroke-width="1.6" marker-end="url(#arr)"/>
+
+          <rect x="665" y="25" width="165" height="90" rx="8" fill="#eef4fa" stroke="#137333" stroke-width="1.4"/>
+          <text x="747" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#137333">Tier-2 WebGL Gate</text>
+          <text x="747" y="72" text-anchor="middle" font-size="11" fill="#525b66">Real Browser Parity</text>
+          <text x="747" y="90" text-anchor="middle" font-size="11" fill="#525b66">Zero-Regression Release</text>
+
+          <path d="M 747 115 L 747 148 L 92 148 L 92 120" fill="none" stroke="#525b66" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+          <text x="420" y="142" text-anchor="middle" font-size="10.5" fill="#525b66">Deterministic failure logs &amp; edge-case boundary feedback</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="open-source">
+      <h2>Open-Source Verification Tooling</h2>
+      <div class="card">
+        <h3><a href="https://github.com/kinegate-labs/humanoid-motion-gates" style="color: var(--accent); text-decoration: none;">kinegate-labs/humanoid-motion-gates</a></h3>
+        <p>
+          MIT-licensed standalone Python verification kernel implementing vectorized capsule clearance, anatomical ROM checks, SHA-256 frozen-camera silhouette IoU, Savitzky-Golay Nyquist impulse-clipping analysis, static MJCF cheat-actuator auditing, and procedural defect fixtures. Core motion corpora and trained policy weights remain private.
+        </p>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div>&copy; 2026 KineGate Labs &middot; Independent Robotics &amp; Biomechanics Research</div>
+      <div>
+        <a href="mailto:research@kinegate.dev">research@kinegate.dev</a> &middot;
+        <a href="https://github.com/kinegate-labs">github.com/kinegate-labs</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
